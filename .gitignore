@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+tmp/
+out-tsc/
+.angular/
+
+# Environment & secrets (NEVER commit Supabase keys or local env)
+.env
+.env.local
+.env.*.local
+apps/web/src/environments/environment.local.ts
+projects/web/src/environments/environment.local.ts
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
