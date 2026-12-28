@@ -18,30 +18,11 @@
           </div>
           <div>
             <label class="kb-label">Shop Type *</label>
-            <brn-select [(ngModel)]="shopType" name="shopTypeOnly" placeholder="Select shop type" class="mt-1 block w-full">
-              <button
-                brnSelectTrigger
-                type="button"
-                class="flex w-full items-center justify-between rounded-xl border border-[#D8E0D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] transition focus:border-[#0B4F4D] focus:outline-none focus:ring-2 focus:ring-[#0B4F4D]/15"
-              >
-                <span brnSelectValue></span>
-                <span class="text-xs text-[#6B7280]">▾</span>
-              </button>
-              <div
-                brnSelectContent
-                class="z-50 mt-1 w-full min-w-[260px] rounded-xl border border-[#E8ECE8] bg-white p-1.5 shadow-xl"
-              >
-                @for (t of shopTypes; track t.value) {
-                  <div
-                    brnSelectItem
-                    [value]="t.value"
-                    class="cursor-pointer rounded-lg px-3 py-2 text-sm text-[#111827] transition hover:bg-[#EDF2EC] data-[active]:bg-[#C9F74C]/40"
-                  >
-                    {{ t.label }}
-                  </div>
-                }
-              </div>
-            </brn-select>
+            <select [(ngModel)]="shopType" name="shopTypeOnly" class="kb-input">
+              @for (t of shopTypes; track t.value) {
+                <option [value]="t.value">{{ t.label }}</option>
+              }
+            </select>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -65,153 +46,130 @@
           </button>
         </form>
       } @else {
-        <!-- Spartan UI BrnTabs -->
-        <div [brnTabs]="activeTab()" (brnTabsChange)="onTabChange($event)">
-          <div brnTabsList class="grid grid-cols-2 rounded-full bg-[#F5F7F4] p-1 text-sm font-semibold">
-            <button
-              brnTabsTrigger="signin"
-              type="button"
-              class="rounded-full py-2 text-[#6B7280] transition data-[state=active]:bg-white data-[state=active]:text-[#111827] data-[state=active]:shadow-xs"
-            >
-              Shop Login
-            </button>
-            <button
-              brnTabsTrigger="signup"
-              type="button"
-              class="rounded-full py-2 text-[#6B7280] transition data-[state=active]:bg-[#C9F74C] data-[state=active]:text-[#111311] data-[state=active]:shadow-xs"
-            >
-              7-Day Free Trial
-            </button>
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 rounded-full bg-[#F5F7F4] p-1 text-sm font-semibold">
+          <button
+            type="button"
+            (click)="switchTab('signin')"
+            [class]="activeTab() === 'signin' ? 'rounded-full bg-white py-2 text-[#111827] shadow-xs transition' : 'py-2 text-[#6B7280] transition hover:text-[#111827]'"
+          >
+            Shop Login
+          </button>
+          <button
+            type="button"
+            (click)="switchTab('signup')"
+            [class]="activeTab() === 'signup' ? 'rounded-full bg-[#C9F74C] py-2 text-[#111311] shadow-xs transition' : 'py-2 text-[#6B7280] transition hover:text-[#111827]'"
+          >
+            7-Day Free Trial
+          </button>
+        </div>
+
+        @if (infoMsg()) {
+          <div class="mt-4 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            {{ infoMsg() }}
           </div>
-
-          @if (infoMsg()) {
-            <div class="mt-4 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-              {{ infoMsg() }}
-            </div>
-          }
-          @if (errorMsg()) {
-            <div class="mt-4 rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
-              {{ errorMsg() }}
-            </div>
-          }
-
-          <div brnTabsContent="signin">
-            @if (forgotMode()) {
-              <form class="mt-5 space-y-4" (ngSubmit)="submitForgot()">
-                <p class="text-xs text-[#6B7280]">Enter your registered email to receive a password reset link.</p>
-                <div>
-                  <label class="kb-label">Email</label>
-                  <input [(ngModel)]="email" name="resetEmail" type="email" required class="kb-input" />
-                </div>
-                <button
-                  type="submit"
-                  [disabled]="loading()"
-                  class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white transition hover:bg-[#083B39]"
-                >
-                  {{ loading() ? 'Sending...' : 'Send Reset Link' }}
-                </button>
-                <button
-                  type="button"
-                  (click)="forgotMode.set(false)"
-                  class="w-full text-center text-xs font-semibold text-[#6B7280] hover:text-[#111827]"
-                >
-                  ← Back to Login
-                </button>
-              </form>
-            } @else {
-              <form class="mt-5 space-y-4" (ngSubmit)="submitSignIn()">
-                <div>
-                  <label class="kb-label">Email</label>
-                  <input [(ngModel)]="email" name="loginEmail" type="email" required placeholder="owner@shop.com" class="kb-input" />
-                </div>
-                <div>
-                  <div class="flex items-center justify-between">
-                    <label class="kb-label">Password</label>
-                    <button
-                      type="button"
-                      (click)="forgotMode.set(true)"
-                      class="text-xs font-semibold text-[#0B4F4D] hover:underline"
-                    >
-                      Forgot password?
-                    </button>
-                  </div>
-                  <input [(ngModel)]="password" name="loginPassword" type="password" required class="kb-input" />
-                </div>
-                <button
-                  type="submit"
-                  [disabled]="loading()"
-                  class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white transition hover:bg-[#083B39] disabled:opacity-60"
-                >
-                  {{ loading() ? 'Signing In...' : 'Open My Shop →' }}
-                </button>
-              </form>
-            }
+        }
+        @if (errorMsg()) {
+          <div class="mt-4 rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+            {{ errorMsg() }}
           </div>
+        }
 
-          <div brnTabsContent="signup">
-            <form class="mt-5 space-y-3.5" (ngSubmit)="submitSignUp()">
+        @if (activeTab() === 'signin') {
+          @if (forgotMode()) {
+            <form class="mt-5 space-y-4" (ngSubmit)="submitForgot()">
+              <p class="text-xs text-[#6B7280]">Enter your registered email to receive a password reset link.</p>
               <div>
-                <label class="kb-label">Email *</label>
-                <input [(ngModel)]="email" name="regEmail" type="email" required placeholder="you@email.com" class="kb-input" />
-              </div>
-              <div>
-                <label class="kb-label">Password *</label>
-                <input [(ngModel)]="password" name="regPassword" type="password" minlength="6" required placeholder="At least 6 characters" class="kb-input" />
-              </div>
-              <div>
-                <label class="kb-label">Shop Name *</label>
-                <input [(ngModel)]="shopName" name="regShopName" required placeholder="e.g. Bilal General Store" class="kb-input" />
-              </div>
-              <div>
-                <label class="kb-label">Shop Type *</label>
-                <brn-select [(ngModel)]="shopType" name="regShopType" placeholder="Select shop type" class="mt-1 block w-full">
-                  <button
-                    brnSelectTrigger
-                    type="button"
-                    class="flex w-full items-center justify-between rounded-xl border border-[#D8E0D8] bg-white px-3.5 py-2.5 text-sm text-[#111827] transition focus:border-[#0B4F4D] focus:outline-none focus:ring-2 focus:ring-[#0B4F4D]/15"
-                  >
-                    <span brnSelectValue></span>
-                    <span class="text-xs text-[#6B7280]">▾</span>
-                  </button>
-                  <div
-                    brnSelectContent
-                    class="z-50 mt-1 w-full min-w-[260px] rounded-xl border border-[#E8ECE8] bg-white p-1.5 shadow-xl"
-                  >
-                    @for (t of shopTypes; track t.value) {
-                      <div
-                        brnSelectItem
-                        [value]="t.value"
-                        class="cursor-pointer rounded-lg px-3 py-2 text-sm text-[#111827] transition hover:bg-[#EDF2EC] data-[active]:bg-[#C9F74C]/40"
-                      >
-                        {{ t.label }}
-                      </div>
-                    }
-                  </div>
-                </brn-select>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="kb-label">City</label>
-                  <input [(ngModel)]="city" name="regCity" placeholder="Lahore" class="kb-input" />
-                </div>
-                <div>
-                  <label class="kb-label">WhatsApp Number</label>
-                  <input [(ngModel)]="phone" name="regPhone" placeholder="+923001234567" class="kb-input" />
-                </div>
+                <label class="kb-label">Email</label>
+                <input [(ngModel)]="email" name="resetEmail" type="email" required class="kb-input" />
               </div>
               <button
                 type="submit"
                 [disabled]="loading()"
-                class="w-full rounded-full bg-[#C9F74C] py-2.5 text-sm font-bold text-[#111311] transition hover:bg-[#b8eb34] disabled:opacity-60"
+                class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white transition hover:bg-[#083B39]"
               >
-                {{ loading() ? 'Creating Your Shop...' : 'Start 7-Day Free Trial' }}
+                {{ loading() ? 'Sending...' : 'Send Reset Link' }}
               </button>
-              <p class="text-center text-[11px] text-[#6B7280]">
-                7 days free, then PKR 1,000/month Basic. Cancel anytime.
-              </p>
+              <button
+                type="button"
+                (click)="forgotMode.set(false)"
+                class="w-full text-center text-xs font-semibold text-[#6B7280] hover:text-[#111827]"
+              >
+                ← Back to Login
+              </button>
             </form>
-          </div>
-        </div>
+          } @else {
+            <form class="mt-5 space-y-4" (ngSubmit)="submitSignIn()">
+              <div>
+                <label class="kb-label">Email</label>
+                <input [(ngModel)]="email" name="loginEmail" type="email" required placeholder="owner@shop.com" class="kb-input" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between">
+                  <label class="kb-label">Password</label>
+                  <button
+                    type="button"
+                    (click)="forgotMode.set(true)"
+                    class="text-xs font-semibold text-[#0B4F4D] hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <input [(ngModel)]="password" name="loginPassword" type="password" required class="kb-input" />
+              </div>
+              <button
+                type="submit"
+                [disabled]="loading()"
+                class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white transition hover:bg-[#083B39] disabled:opacity-60"
+              >
+                {{ loading() ? 'Signing In...' : 'Open My Shop →' }}
+              </button>
+            </form>
+          }
+        } @else {
+          <form class="mt-5 space-y-3.5" (ngSubmit)="submitSignUp()">
+            <div>
+              <label class="kb-label">Email *</label>
+              <input [(ngModel)]="email" name="regEmail" type="email" required placeholder="you@email.com" class="kb-input" />
+            </div>
+            <div>
+              <label class="kb-label">Password *</label>
+              <input [(ngModel)]="password" name="regPassword" type="password" minlength="6" required placeholder="At least 6 characters" class="kb-input" />
+            </div>
+            <div>
+              <label class="kb-label">Shop Name *</label>
+              <input [(ngModel)]="shopName" name="regShopName" required placeholder="e.g. Bilal General Store" class="kb-input" />
+            </div>
+            <div>
+              <label class="kb-label">Shop Type *</label>
+              <select [(ngModel)]="shopType" name="regShopType" class="kb-input">
+                @for (t of shopTypes; track t.value) {
+                  <option [value]="t.value">{{ t.label }}</option>
+                }
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="kb-label">City</label>
+                <input [(ngModel)]="city" name="regCity" placeholder="Lahore" class="kb-input" />
+              </div>
+              <div>
+                <label class="kb-label">WhatsApp Number</label>
+                <input [(ngModel)]="phone" name="regPhone" placeholder="+923001234567" class="kb-input" />
+              </div>
+            </div>
+            <button
+              type="submit"
+              [disabled]="loading()"
+              class="w-full rounded-full bg-[#C9F74C] py-2.5 text-sm font-bold text-[#111311] transition hover:bg-[#b8eb34] disabled:opacity-60"
+            >
+              {{ loading() ? 'Creating Your Shop...' : 'Start 7-Day Free Trial' }}
+            </button>
+            <p class="text-center text-[11px] text-[#6B7280]">
+              7 days free, then PKR 1,000/month Basic. Cancel anytime.
+            </p>
+          </form>
+        }
       }
     </div>
   </div>

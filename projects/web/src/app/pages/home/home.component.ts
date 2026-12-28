@@ -12,6 +12,15 @@ import { BrnAccordionImports } from '@spartan-ng/brain/accordion';
 export class HomeComponent {
   readonly billingCycle = signal<'monthly' | 'yearly'>('monthly');
   readonly previewUnit = signal<'piece' | 'pack'>('pack');
+  readonly activeIndustry = signal<number>(0);
+
+  readonly industries = [
+    { name: 'Karyana Stores', bg: 'bg-emerald-100 text-[#0B4F4D]' },
+    { name: 'Stationery & Books', bg: 'bg-sky-100 text-sky-700' },
+    { name: 'Wholesale Distributors', bg: 'bg-violet-100 text-violet-700' },
+    { name: 'General & Utility', bg: 'bg-amber-100 text-amber-700' },
+    { name: 'Dairy & Eggs', bg: 'bg-[#C9F74C]/40 text-[#0B4F4D]' },
+  ];
 
   readonly faqs = [
     {
@@ -38,5 +47,9 @@ export class HomeComponent {
 
   setPreviewUnit(unit: 'piece' | 'pack'): void {
     this.previewUnit.set(unit);
+  }
+
+  setIndustry(index: number): void {
+    this.activeIndustry.set(index);
   }
 }

@@ -148,15 +148,77 @@
     </section>
   </div>
 
-  <!-- Shop Types Strip -->
-  <section class="border-b border-[#E8ECE8] bg-[#F5F7F4] py-6">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-      <span>Built for:</span>
-      <span class="text-[#111827]">Karyana Stores</span>
-      <span class="text-[#111827]">Stationery &amp; Books</span>
-      <span class="text-[#111827]">Wholesale Distributors</span>
-      <span class="text-[#111827]">General &amp; Utility</span>
-      <span class="text-[#111827]">Dairy &amp; Eggs</span>
+  <!-- Built For / Powering Businesses Across Industries -->
+  <section class="border-b border-[#E8ECE8] bg-white py-14">
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+      <!-- Eyebrow with side lines -->
+      <div class="flex items-center justify-center gap-4">
+        <span class="h-px w-16 bg-[#D8E0D8]"></span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#D8E0D8] bg-[#F5F7F4] px-3.5 py-1 text-xs font-bold text-[#0B4F4D]">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Built For
+        </span>
+        <span class="h-px w-16 bg-[#D8E0D8]"></span>
+      </div>
+
+      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+        Powering <span class="text-[#0B4F4D]">Businesses</span> Across Industries
+      </h2>
+      <p class="mx-auto mt-2.5 max-w-xl text-sm text-[#6B7280]">
+        Whether you run a karyana store, stationery shop, or wholesale business – Kaarobar is designed for you.
+      </p>
+
+      <!-- Industry Pill Bar -->
+      <div class="mt-8 grid grid-cols-2 gap-2 rounded-3xl border border-[#E8ECE8] bg-[#F5F7F4] p-2 sm:grid-cols-3 lg:grid-cols-5">
+        @for (ind of industries; track ind.name; let i = $index) {
+          <button
+            type="button"
+            (click)="setIndustry(i)"
+            [class]="
+              activeIndustry() === i
+                ? 'relative flex flex-col items-center justify-center rounded-2xl border border-[#E8ECE8] bg-white px-3 py-4 shadow-sm transition'
+                : 'relative flex flex-col items-center justify-center rounded-2xl px-3 py-4 transition hover:bg-white/60'
+            "
+          >
+            <div [class]="'flex h-10 w-10 items-center justify-center rounded-full ' + ind.bg">
+              @switch (i) {
+                @case (0) {
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                }
+                @case (1) {
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                }
+                @case (2) {
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                }
+                @case (3) {
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 3h6v3l2 3v12H7V9l2-3V3z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                }
+                @default {
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 15h16l-1 5H5l-1-5zM8 15c0-3 1.5-6 3-6s3 3 3 6M14 15c0-2.5 1-5 2.5-5s2.5 2.5 2.5 5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                }
+              }
+            </div>
+            <span class="mt-2.5 text-xs font-bold text-[#111827]">{{ ind.name }}</span>
+            @if (activeIndustry() === i) {
+              <span class="mt-2 h-1 w-10 rounded-full bg-[#0B4F4D]"></span>
+            }
+          </button>
+        }
+      </div>
     </div>
   </section>
 

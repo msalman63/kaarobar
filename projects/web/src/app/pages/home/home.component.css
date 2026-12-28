@@ -16,3 +16,8 @@
   background-image: radial-gradient(rgba(11, 79, 77, 0.1) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
+/* Headless Spartan UI Accordion visibility rule */
+brn-accordion-content[data-state="closed"] {
+  display: none;
+}

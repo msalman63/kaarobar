@@ -1,14 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BrnSelectImports } from '@spartan-ng/brain/select';
-import { BrnTabsImports } from '@spartan-ng/brain/tabs';
 import { AuthService } from 'shared';
 
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [FormsModule, RouterLink, BrnTabsImports, BrnSelectImports],
+  imports: [FormsModule, RouterLink],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css',
 })
@@ -57,13 +55,11 @@ export class AuthComponent implements OnInit {
     }
   }
 
-  onTabChange(tab: string | undefined): void {
-    if (tab === 'signin' || tab === 'signup') {
-      this.activeTab.set(tab);
-      this.forgotMode.set(false);
-      this.errorMsg.set(null);
-      this.infoMsg.set(null);
-    }
+  switchTab(tab: 'signin' | 'signup'): void {
+    this.activeTab.set(tab);
+    this.forgotMode.set(false);
+    this.errorMsg.set(null);
+    this.infoMsg.set(null);
   }
 
   async submitSignIn(): Promise<void> {
