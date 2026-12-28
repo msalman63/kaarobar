@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-urdu: 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  [dir="rtl"] body,
+  [dir="rtl"] {
+    font-family: var(--font-urdu);
+  }
+}
 
 /* 58mm / 80mm Thermal Receipt Print Rules */
 @media print {

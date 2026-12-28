@@ -5,7 +5,11 @@
   "projects": {
     "web": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "skipTests": true
+        }
+      },
       "root": "projects/web",
       "sourceRoot": "projects/web/src",
       "prefix": "app",

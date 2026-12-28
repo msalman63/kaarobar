@@ -14,7 +14,9 @@ This file preserves all product, business, and architectural decisions for **Kaa
 ---
 
 ## 2. Tech Stack & Workspace Strategy
-- **Frontend (Web):** Angular + Tailwind CSS + **Spartan UI** (`spartan-ng`)
+- **Frontend (Web):** Angular 21 + Tailwind CSS v4 (`.postcssrc.json`) + **Spartan UI** (`@spartan-ng/brain`) + `lucide-angular`
+- **Typography (Google Fonts):** `Plus Jakarta Sans` (headings) + `Inter` (body/POS numbers) + `Noto Sans Arabic` (Urdu/RTL)
+- **Component Structure Rule:** Every Angular component MUST have separate `.ts`, `.html`, and `.css` files (`templateUrl` + `styleUrl`), skipping `.spec.ts` files. Never inline HTML templates inside `.ts`.
 - **Backend / DB / Auth / Storage:** Supabase (Postgres + Row Level Security)
 - **Mobile (Future):** Ionic + Angular (added later inside the same monorepo)
 - **Monorepo Structure:**

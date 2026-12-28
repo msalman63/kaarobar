@@ -1,0 +1,256 @@
+<div class="flex min-h-screen flex-col justify-center bg-[#EDF2EC] px-4 py-10 sm:px-6">
+  <div class="mx-auto w-full max-w-md">
+    <a routerLink="/" class="mb-6 flex items-center justify-center gap-2.5">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B4F4D] font-extrabold text-[#C9F74C] shadow-sm">
+        K
+      </div>
+      <span class="text-2xl font-extrabold tracking-tight text-slate-900">Kaarobar</span>
+      <span class="font-urdu text-base font-semibold text-[#0B4F4D]">کاروبار</span>
+    </a>
+
+    <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 shadow-sm sm:p-8">
+      @if (needsShopOnboarding()) {
+        <h2 class="text-xl font-bold text-slate-900">Complete Your Shop Setup</h2>
+        <p class="mt-1 text-sm text-slate-500">One last step before entering your Shop Dashboard.</p>
+
+        <form class="mt-5 space-y-4" (ngSubmit)="submitShopOnly()">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Shop Name *</label>
+            <input
+              [(ngModel)]="shopName"
+              name="shopNameOnly"
+              required
+              placeholder="e.g. Al-Madina Karyana Store"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Shop Type *</label>
+            <select
+              [(ngModel)]="shopType"
+              name="shopTypeOnly"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+            >
+              <option value="grocery">Grocery / Karyana (کریانہ)</option>
+              <option value="stationery">Stationery / Books (اسٹیشنری)</option>
+              <option value="general">General / Utility Store</option>
+              <option value="wholesale">Wholesale / Distributor</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">City</label>
+              <input
+                [(ngModel)]="city"
+                name="cityOnly"
+                placeholder="Lahore / Karachi"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">WhatsApp Phone</label>
+              <input
+                [(ngModel)]="phone"
+                name="phoneOnly"
+                placeholder="03001234567"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              />
+            </div>
+          </div>
+          @if (errorMsg()) {
+            <p class="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{{ errorMsg() }}</p>
+          }
+          <button
+            type="submit"
+            [disabled]="loading()"
+            class="w-full rounded-full bg-[#C9F74C] py-2.5 text-sm font-bold text-slate-950 hover:bg-[#b8eb34] disabled:opacity-60"
+          >
+            {{ loading() ? 'Creating Shop...' : 'Open My Shop Dashboard' }}
+          </button>
+        </form>
+      } @else {
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 rounded-full bg-[#F5F7F4] p-1 text-sm font-semibold">
+          <button
+            type="button"
+            (click)="switchTab('signin')"
+            [class]="activeTab() === 'signin' ? 'rounded-full bg-white py-2 text-slate-900 shadow-sm' : 'py-2 text-slate-500'"
+          >
+            Shop Login
+          </button>
+          <button
+            type="button"
+            (click)="switchTab('signup')"
+            [class]="activeTab() === 'signup' ? 'rounded-full bg-[#C9F74C] py-2 text-slate-950 shadow-sm' : 'py-2 text-slate-500'"
+          >
+            7-Day Free Trial
+          </button>
+        </div>
+
+        @if (infoMsg()) {
+          <div class="mt-4 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            {{ infoMsg() }}
+          </div>
+        }
+        @if (errorMsg()) {
+          <div class="mt-4 rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+            {{ errorMsg() }}
+          </div>
+        }
+
+        @if (activeTab() === 'signin') {
+          @if (forgotMode()) {
+            <form class="mt-5 space-y-4" (ngSubmit)="submitForgot()">
+              <p class="text-xs text-slate-600">Enter your registered email to receive a password reset link.</p>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700">Email</label>
+                <input
+                  [(ngModel)]="email"
+                  name="resetEmail"
+                  type="email"
+                  required
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                [disabled]="loading()"
+                class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white hover:bg-[#093e3c]"
+              >
+                {{ loading() ? 'Sending...' : 'Send Reset Link' }}
+              </button>
+              <button
+                type="button"
+                (click)="forgotMode.set(false)"
+                class="w-full text-center text-xs font-semibold text-slate-500 hover:text-slate-800"
+              >
+                ← Back to Login
+              </button>
+            </form>
+          } @else {
+            <form class="mt-5 space-y-4" (ngSubmit)="submitSignIn()">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700">Email</label>
+                <input
+                  [(ngModel)]="email"
+                  name="loginEmail"
+                  type="email"
+                  required
+                  placeholder="owner@shop.com"
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+                />
+              </div>
+              <div>
+                <div class="flex items-center justify-between">
+                  <label class="block text-xs font-semibold text-slate-700">Password</label>
+                  <button
+                    type="button"
+                    (click)="forgotMode.set(true)"
+                    class="text-xs font-semibold text-[#0B4F4D] hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <input
+                  [(ngModel)]="password"
+                  name="loginPassword"
+                  type="password"
+                  required
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                [disabled]="loading()"
+                class="w-full rounded-full bg-[#0B4F4D] py-2.5 text-sm font-bold text-white hover:bg-[#093e3c] disabled:opacity-60"
+              >
+                {{ loading() ? 'Signing In...' : 'Open My Shop →' }}
+              </button>
+            </form>
+          }
+        } @else {
+          <form class="mt-5 space-y-3.5" (ngSubmit)="submitSignUp()">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Email *</label>
+              <input
+                [(ngModel)]="email"
+                name="regEmail"
+                type="email"
+                required
+                placeholder="you@email.com"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Password *</label>
+              <input
+                [(ngModel)]="password"
+                name="regPassword"
+                type="password"
+                minlength="6"
+                required
+                placeholder="At least 6 characters"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Shop Name *</label>
+              <input
+                [(ngModel)]="shopName"
+                name="regShopName"
+                required
+                placeholder="e.g. Bilal General Store"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Shop Type *</label>
+              <select
+                [(ngModel)]="shopType"
+                name="regShopType"
+                class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+              >
+                <option value="grocery">Grocery / Karyana (کریانہ)</option>
+                <option value="stationery">Stationery / Books (اسٹیشنری)</option>
+                <option value="general">General / Utility Store</option>
+                <option value="wholesale">Wholesale / Distributor</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700">City</label>
+                <input
+                  [(ngModel)]="city"
+                  name="regCity"
+                  placeholder="Lahore"
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700">WhatsApp Number</label>
+                <input
+                  [(ngModel)]="phone"
+                  name="regPhone"
+                  placeholder="+923001234567"
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0B4F4D] focus:outline-none"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              [disabled]="loading()"
+              class="w-full rounded-full bg-[#C9F74C] py-2.5 text-sm font-bold text-slate-950 hover:bg-[#b8eb34] disabled:opacity-60"
+            >
+              {{ loading() ? 'Creating Your Shop...' : 'Start 7-Day Free Trial' }}
+            </button>
+            <p class="text-center text-[11px] text-slate-500">
+              7 days free, then PKR 1,000/month Basic. Cancel anytime.
+            </p>
+          </form>
+        }
+      }
+    </div>
+  </div>
+</div>

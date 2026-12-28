@@ -1,0 +1,136 @@
+<div class="min-h-screen bg-[#EDF2EC] p-0 text-[#111827] sm:p-4">
+  <div class="mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1440px] overflow-hidden border border-[#E8ECE8] bg-white sm:rounded-2xl">
+    <!-- Left Sidebar (BrightPOS Style) -->
+    <aside class="no-print hidden w-64 flex-col justify-between border-e border-[#E8ECE8] bg-white p-4 md:flex">
+      <div>
+        <!-- Brand -->
+        <a routerLink="/app/dashboard" class="flex items-center gap-2.5 px-2 py-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C9F74C] text-base font-extrabold text-[#111827]">
+            K
+          </div>
+          <div class="min-w-0">
+            <div class="truncate text-base font-extrabold tracking-tight text-[#111827]">Kaarobar</div>
+            <div class="truncate text-[11px] font-medium text-[#6B7280]">
+              {{ auth.currentShop()?.name || 'Shop Portal' }}
+            </div>
+          </div>
+        </a>
+
+        <!-- Main Menu -->
+        <div class="mt-6">
+          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Main Menu</div>
+          <nav class="mt-2 space-y-1 text-sm font-medium">
+            <a
+              routerLink="/app/dashboard"
+              routerLinkActive="bg-[#C9F74C] text-[#111827] font-bold"
+              class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[#6B7280] transition hover:bg-[#F5F7F4] hover:text-[#111827]"
+            >
+              <span>Dashboard</span>
+            </a>
+            <a
+              routerLink="/app/pos"
+              routerLinkActive="bg-[#C9F74C] text-[#111827] font-bold"
+              class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[#6B7280] transition hover:bg-[#F5F7F4] hover:text-[#111827]"
+            >
+              <span>POS &amp; Slips</span>
+            </a>
+            <a
+              routerLink="/app/inventory"
+              routerLinkActive="bg-[#C9F74C] text-[#111827] font-bold"
+              class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[#6B7280] transition hover:bg-[#F5F7F4] hover:text-[#111827]"
+            >
+              <span>Inventory &amp; Prices</span>
+            </a>
+            <a
+              routerLink="/app/udhaar"
+              routerLinkActive="bg-[#C9F74C] text-[#111827] font-bold"
+              class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[#6B7280] transition hover:bg-[#F5F7F4] hover:text-[#111827]"
+            >
+              <span>Udhaar &amp; Parchis</span>
+            </a>
+            <a
+              routerLink="/app/reports"
+              routerLinkActive="bg-[#C9F74C] text-[#111827] font-bold"
+              class="flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[#6B7280] transition hover:bg-[#F5F7F4] hover:text-[#111827]"
+            >
+              <span>Sales &amp; Profit</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Support Group -->
+        <div class="mt-6">
+          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Support</div>
+          <div class="mt-2 space-y-1 text-sm font-medium">
+            <div class="flex items-center justify-between rounded-full px-3.5 py-2 text-xs text-[#6B7280]">
+              <span>Plan</span>
+              <span class="rounded-full bg-[#EDF2EC] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#111827]">
+                {{ auth.currentShop()?.plan_tier || 'trial' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Account Chip -->
+      <div class="rounded-2xl border border-[#E8ECE8] bg-[#F5F7F4] p-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="truncate text-xs font-bold text-[#111827]">
+              {{ auth.currentShop()?.name || 'My Shop' }}
+            </div>
+            <div class="truncate text-[11px] text-[#6B7280]">
+              {{ auth.user()?.email }}
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="logout()"
+            class="shrink-0 rounded-full border border-[#E8ECE8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] hover:bg-slate-100"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex flex-1 flex-col bg-[#F5F7F4]/50">
+      <!-- Topbar (BrightPOS Style) -->
+      <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECE8] bg-white px-5 py-3.5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C9F74C] text-xs font-extrabold text-[#111827] md:hidden">
+            K
+          </div>
+          <div class="hidden items-center gap-2 rounded-full border border-[#E8ECE8] bg-[#F5F7F4] px-3.5 py-1.5 text-xs text-[#6B7280] sm:flex">
+            <span>Quick search products or slips...</span>
+          </div>
+          <span class="rounded-full border border-[#C9F74C] bg-[#F5F7F4] px-3 py-1 text-[11px] font-semibold text-[#111827]">
+            Online Synced
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5 text-xs">
+          <span class="rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-bold text-[#111827]">EN</span>
+          <span class="hidden rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-medium text-[#6B7280] sm:inline-block">
+            {{ today | date: 'dd MMMM yyyy' }}
+          </span>
+          <span class="rounded-full bg-[#111827] px-3 py-1 font-semibold text-white">
+            As {{ auth.memberRole() || 'owner' }}
+          </span>
+          <button
+            type="button"
+            (click)="logout()"
+            class="rounded-full border border-[#E8ECE8] px-3 py-1 font-semibold text-[#6B7280] md:hidden"
+          >
+            Sign Out
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+</div>
