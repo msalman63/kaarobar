@@ -46,13 +46,35 @@ export class AuthComponent implements OnInit {
     });
 
     await this.auth.ensureInitialized();
-    if (this.auth.user()) {
+    const currentUser = this.auth.user();
+    if (currentUser) {
       if (this.auth.currentShop()) {
-        await this.router.navigate(['/app/dashboard']);
+        await this.router.navigate(['/app/dashboard'], { replaceUrl: true });
       } else {
+        this.prefillPendingShop();
         this.needsShopOnboarding.set(true);
       }
     }
+  }
+
+  private prefillPendingShop(): void {
+    const pending = this.auth.user()?.user_metadata?.['pending_shop'] as
+      | { name?: string; shop_type?: string; city?: string; phone?: string }
+      | undefined;
+    if (!pending) return;
+    if (!this.shopName && pending.name) this.shopName = pending.name;
+    if (pending.shop_type) this.shopType = pending.shop_type;
+    if (!this.city && pending.city) this.city = pending.city;
+    if (!this.phone && pending.phone) this.phone = pending.phone;
+  }
+
+  async signOutAndReset(): Promise<void> {
+    this.loading.set(true);
+    await this.auth.signOut();
+    this.needsShopOnboarding.set(false);
+    this.errorMsg.set(null);
+    this.infoMsg.set(null);
+    this.loading.set(false);
   }
 
   switchTab(tab: 'signin' | 'signup'): void {
@@ -72,8 +94,9 @@ export class AuthComponent implements OnInit {
       return;
     }
     if (this.auth.currentShop()) {
-      await this.router.navigate(['/app/dashboard']);
+      await this.router.navigate(['/app/dashboard'], { replaceUrl: true });
     } else {
+      this.prefillPendingShop();
       this.needsShopOnboarding.set(true);
     }
   }
@@ -102,7 +125,7 @@ export class AuthComponent implements OnInit {
       this.activeTab.set('signin');
       return;
     }
-    await this.router.navigate(['/app/dashboard']);
+    await this.router.navigate(['/app/dashboard'], { replaceUrl: true });
   }
 
   async submitShopOnly(): Promise<void> {
@@ -121,9 +144,12 @@ export class AuthComponent implements OnInit {
     this.loading.set(false);
     if (error) {
       this.errorMsg.set(error);
+      if (!this.auth.user()) {
+        this.needsShopOnboarding.set(false);
+      }
       return;
     }
-    await this.router.navigate(['/app/dashboard']);
+    await this.router.navigate(['/app/dashboard'], { replaceUrl: true });
   }
 
   async submitForgot(): Promise<void> {

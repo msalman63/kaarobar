@@ -27,6 +27,7 @@ export class AuthService {
   readonly initialized = signal(false);
 
   private initPromise: Promise<void> | null = null;
+  private loadShopPromise: Promise<void> | null = null;
 
   constructor(@Inject(SUPABASE_CONFIG) config: SupabaseConfig) {
     this.supabase = getSupabaseClient(config.supabaseUrl, config.supabaseAnonKey);
@@ -47,11 +48,34 @@ export class AuthService {
     if (!this.initPromise) {
       this.initPromise = (async () => {
         const { data } = await this.supabase.auth.getSession();
-        this.session.set(data.session);
-        this.user.set(data.session?.user ?? null);
         if (data.session?.user) {
-          await this.loadCurrentShop();
+          // Verify against Supabase Auth server so deleted/revoked users don't leave a stale localStorage session
+          const { data: userData, error: userError } = await this.supabase.auth.getUser();
+          if (userError || !userData.user) {
+            const isAuthInvalid =
+              !userError ||
+              userError.name === 'AuthApiError' ||
+              userError.status === 400 ||
+              userError.status === 401 ||
+              userError.status === 403 ||
+              userError.status === 404;
+            if (isAuthInvalid) {
+              await this.signOut();
+              this.initialized.set(true);
+              return;
+            }
+          } else {
+            this.session.set(data.session);
+            this.user.set(userData.user);
+            await this.loadCurrentShop();
+            this.initialized.set(true);
+            return;
+          }
         }
+        this.session.set(null);
+        this.user.set(null);
+        this.currentShop.set(null);
+        this.memberRole.set(null);
         this.initialized.set(true);
       })();
     }
@@ -77,6 +101,16 @@ export class AuthService {
     const { data, error } = await this.supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: {
+          pending_shop: {
+            name: shop.name.trim(),
+            shop_type: shop.shop_type,
+            city: shop.city?.trim() || '',
+            phone: shop.phone?.trim() || '',
+          },
+        },
+      },
     });
 
     if (error) {
@@ -117,6 +151,10 @@ export class AuthService {
       .single();
 
     if (shopError || !shopData) {
+      if (shopError?.code === '23503') {
+        await this.signOut();
+        return { error: 'Your session expired or account was removed. Please sign up or sign in again.' };
+      }
       return { error: shopError?.message || 'Failed to create shop.' };
     }
 
@@ -144,19 +182,34 @@ export class AuthService {
       return;
     }
 
-    const { data } = await this.supabase
-      .from('shop_members')
-      .select('role, shops(*)')
-      .eq('user_id', user.id)
-      .eq('is_active', true)
-      .limit(1)
-      .maybeSingle();
-
-    if (data && data.shops) {
-      const shop = Array.isArray(data.shops) ? data.shops[0] : data.shops;
-      this.currentShop.set(shop as Shop);
-      this.memberRole.set(data.role as MemberRole);
+    if (this.loadShopPromise) {
+      return this.loadShopPromise;
     }
+
+    this.loadShopPromise = (async () => {
+      try {
+        const { data } = await this.supabase
+          .from('shop_members')
+          .select('role, shops(*)')
+          .eq('user_id', user.id)
+          .eq('is_active', true)
+          .limit(1)
+          .maybeSingle();
+
+        if (data && data.shops) {
+          const shop = Array.isArray(data.shops) ? data.shops[0] : data.shops;
+          this.currentShop.set(shop as Shop);
+          this.memberRole.set(data.role as MemberRole);
+        } else {
+          this.currentShop.set(null);
+          this.memberRole.set(null);
+        }
+      } finally {
+        this.loadShopPromise = null;
+      }
+    })();
+
+    return this.loadShopPromise;
   }
 
   async resetPassword(email: string): Promise<{ error: string | null }> {

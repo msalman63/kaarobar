@@ -1,7 +1,7 @@
 <div class="flex min-h-screen flex-col justify-center bg-[#EDF2EC] px-4 py-10 sm:px-6">
   <div class="mx-auto w-full max-w-md">
     <a routerLink="/" class="mb-6 flex items-center justify-center gap-2.5 transition hover:opacity-90">
-      <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-10 w-10 rounded-xl border border-[#D8E0D8] object-cover shadow-sm" />
+      <img src="/logo-kaarobar.svg" alt="Kaarobar logo" class="h-10 w-10 rounded-xl border border-[#D8E0D8] object-cover shadow-sm" />
       <span class="text-2xl font-extrabold tracking-tight text-[#111827]">Kaarobar</span>
       <span class="font-urdu text-base font-semibold text-[#0B4F4D]">کاروبار</span>
     </a>
@@ -43,6 +43,14 @@
             class="w-full rounded-full bg-[#C9F74C] py-2.5 text-sm font-bold text-[#111311] transition hover:bg-[#b8eb34] disabled:opacity-60"
           >
             {{ loading() ? 'Creating Shop...' : 'Open My Shop Dashboard' }}
+          </button>
+          <button
+            type="button"
+            (click)="signOutAndReset()"
+            [disabled]="loading()"
+            class="w-full text-center text-xs font-semibold text-[#6B7280] transition hover:text-[#111827]"
+          >
+            Sign out &amp; use another account
           </button>
         </form>
       } @else {

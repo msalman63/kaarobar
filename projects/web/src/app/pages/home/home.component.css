@@ -1,20 +1,56 @@
+/* Refined atmospheric hero backdrop with soft dotted matrix */
 .hero-surface {
-  background-color: #0b4f4d;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background: linear-gradient(165deg, #063532 0%, #0b4f4d 52%, #083d3b 100%);
+}
+
+.hero-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
 }
 
 .hero-glow {
   background:
-    radial-gradient(circle at 20% 20%, rgba(201, 247, 76, 0.14), transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(20, 184, 166, 0.22), transparent 50%);
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201, 247, 76, 0.15), transparent 68%),
+    radial-gradient(circle at 15% 45%, rgba(20, 184, 166, 0.18), transparent 48%),
+    radial-gradient(circle at 85% 35%, rgba(201, 247, 76, 0.08), transparent 45%);
 }
 
 .pricing-dots {
-  background-image: radial-gradient(rgba(11, 79, 77, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 79, 77, 0.08) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Smooth infinite marquee for Built For section */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes kb-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kb-marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Wordmark Footer fade */
+.footer-wordmark {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 10%, transparent 95%);
 }
 
 /* Headless Spartan UI Accordion visibility rule */

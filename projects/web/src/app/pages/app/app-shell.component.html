@@ -5,7 +5,7 @@
       <div>
         <!-- Brand -->
         <a routerLink="/app/dashboard" class="flex items-center gap-2.5 px-2 py-2 transition hover:opacity-90">
-          <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-9 w-9 rounded-xl border border-[#E8ECE8] object-cover" />
+          <img src="/logo-kaarobar.svg" alt="Kaarobar logo" class="h-9 w-9 rounded-xl border border-[#E8ECE8] object-cover" />
           <div class="min-w-0">
             <div class="truncate text-base font-extrabold tracking-tight text-[#111827]">Kaarobar</div>
             <div class="truncate text-[11px] font-medium text-[#6B7280]">
@@ -97,7 +97,7 @@
       <!-- Topbar -->
       <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECE8] bg-white px-5 py-3.5">
         <div class="flex items-center gap-3">
-          <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-8 w-8 rounded-lg object-cover md:hidden" />
+          <img src="/logo-kaarobar.svg" alt="Kaarobar logo" class="h-8 w-8 rounded-lg object-cover md:hidden" />
           <input
             type="search"
             [ngModel]="searchQuery()"
@@ -111,25 +111,16 @@
         </div>
 
         <div class="flex items-center gap-2.5 text-xs">
-          <!-- Spartan UI BrnSelect for Language -->
-          <brn-select [ngModel]="selectedLang()" (ngModelChange)="selectedLang.set($event)" class="inline-block">
-            <button
-              brnSelectTrigger
-              type="button"
-              class="flex items-center gap-1.5 rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-bold text-[#111827] transition hover:border-[#0B4F4D]"
-            >
-              <span brnSelectValue></span>
-              <span class="text-[10px] text-[#6B7280]">▾</span>
-            </button>
-            <div brnSelectContent class="z-50 mt-1 w-36 rounded-xl border border-[#E8ECE8] bg-white p-1 shadow-xl">
-              <div brnSelectItem value="EN" class="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold hover:bg-[#EDF2EC]">
-                English (LTR)
-              </div>
-              <div brnSelectItem value="UR" [disabled]="!auth.currentShop()?.rtl_enabled" class="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs text-[#6B7280] hover:bg-[#EDF2EC] data-[disabled]:opacity-50">
-                اردو (Pro)
-              </div>
-            </div>
-          </brn-select>
+          <!-- Language Selector -->
+          <select
+            [ngModel]="selectedLang()"
+            (ngModelChange)="selectedLang.set($event)"
+            aria-label="Language"
+            class="rounded-full border border-[#E8ECE8] bg-white px-3 py-1 text-xs font-bold text-[#111827] transition hover:border-[#0B4F4D] focus:border-[#0B4F4D] focus:outline-none"
+          >
+            <option value="EN">English (LTR)</option>
+            <option value="UR" [disabled]="!auth.currentShop()?.rtl_enabled">اردو (Pro)</option>
+          </select>
 
           <span class="hidden rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-medium text-[#6B7280] sm:inline-block">
             {{ today | date: 'dd MMMM yyyy' }}

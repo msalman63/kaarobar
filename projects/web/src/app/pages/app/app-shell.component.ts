@@ -2,13 +2,12 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { BrnSelectImports } from '@spartan-ng/brain/select';
 import { AuthService } from 'shared';
 
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, FormsModule, BrnSelectImports],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, DatePipe, FormsModule],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.css',
 })

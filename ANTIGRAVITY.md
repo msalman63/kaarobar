@@ -6,6 +6,7 @@ This file preserves all product, business, and architectural decisions for **Kaa
 
 ## 1. Identity, Domain & Pilot
 - **Product Name:** Kaarobar (کاروبار)
+- **Brand Logo:** Custom SVG identity (`Piece & Peti` mark) at `projects/web/public/logo-kaarobar.svg`
 - **Planned Domain:** `usekaarobar.com` (to be purchased via Dynadot and hosted on Vercel with automatic SSL)
 - **Vercel SPA Rule:** Always maintain `vercel.json` rewriting all routes to `/index.html` so `/auth`, `/app`, etc. never 404 on refresh.
 - **Test & First Client Account:** Keep the codebase completely generic. After full completion, **Hannan Stationers** will be used as a standard test account and then converted/onboarded as a normal client account (no hardcoded shop-specific logic).
@@ -20,9 +21,9 @@ This file preserves all product, business, and architectural decisions for **Kaa
 - **Backend / DB / Auth / Storage:** Supabase (Postgres + Row Level Security)
 - **Mobile (Future):** Ionic + Angular (added later inside the same monorepo)
 - **Monorepo Structure:**
-  - `apps/web` — Angular web application (MVP priority)
-  - `libs/shared` — Shared TypeScript models, Supabase client/services, stock/pack & *udhaar* math, i18n keys
-  - `apps/mobile` — Future Ionic app reusing `libs/shared`
+  - `projects/web` — Angular web application (MVP priority)
+  - `projects/shared` — Shared TypeScript models, Supabase client/services, stock/pack & *udhaar* math, i18n keys
+  - `projects/mobile` — Future Ionic app reusing `projects/shared`
 - **Connectivity Mode:** **Online-first** for MVP. Offline sync will only be added later if customers request it.
 
 ---
@@ -62,6 +63,7 @@ This file preserves all product, business, and architectural decisions for **Kaa
 ## 4. Security, Privacy & Roles
 - **Multi-Tenant Isolation:** Every business table has an indexed `shop_id` protected by Supabase RLS (`is_shop_member(shop_id)`).
 - **Owner-Blind Privacy:** The SaaS Product Owner panel (`/owner`) manages only subscriptions, plans, and aggregate counts—**never** unrestricted browsing of shopkeepers' customer or *udhaar* records. Sensitive PII/*udhaar* notes should use shop-scoped client-side encryption.
+- **Auth & Session Integrity:** `AuthService.ensureInitialized()` validates cached sessions with `supabase.auth.getUser()` so deleted/revoked accounts never leave a stale `localStorage` session.
 - **Terminology:** Call the customer's workspace **"Shop Dashboard"** (`/app`), not "Admin Panel". Reserve `/owner` for the SaaS founder.
 
 ---

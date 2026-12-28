@@ -1,12 +1,13 @@
 <div class="min-h-screen bg-white text-[#111827]">
-  <!-- Hero + Integrated Navbar -->
+  <!-- Hero + Integrated Navbar (Refined Dotted Matrix + Atmospheric Glow) -->
   <div class="hero-surface relative overflow-hidden text-white">
+    <div class="hero-dots pointer-events-none absolute inset-0"></div>
     <div class="hero-glow pointer-events-none absolute inset-0"></div>
 
     <header class="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
       <a routerLink="/" class="flex items-center gap-2.5 transition hover:opacity-90">
         <img
-          src="/logo-kaarobar.jpg"
+          src="/logo-kaarobar.svg"
           alt="Kaarobar logo"
           class="h-9 w-9 rounded-xl border border-white/20 object-cover shadow-sm"
         />
@@ -16,11 +17,11 @@
         </div>
       </a>
 
-      <nav class="hidden items-center gap-8 text-sm font-medium text-teal-100/85 md:flex">
-        <a href="#features" class="transition hover:text-[#C9F74C]">Features</a>
-        <a href="#why-us" class="transition hover:text-[#C9F74C]">Why Kaarobar</a>
-        <a href="#pricing" class="transition hover:text-[#C9F74C]">Pricing</a>
-        <a href="#faq" class="transition hover:text-[#C9F74C]">FAQ</a>
+      <nav class="hidden items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1 text-xs font-semibold text-teal-100/90 backdrop-blur-md md:flex">
+        <a href="#features" class="rounded-full px-4 py-1.5 transition hover:bg-white/10 hover:text-[#C9F74C]">Features</a>
+        <a href="#why-us" class="rounded-full px-4 py-1.5 transition hover:bg-white/10 hover:text-[#C9F74C]">Why Kaarobar</a>
+        <a href="#pricing" class="rounded-full px-4 py-1.5 transition hover:bg-white/10 hover:text-[#C9F74C]">Pricing</a>
+        <a href="#faq" class="rounded-full px-4 py-1.5 transition hover:bg-white/10 hover:text-[#C9F74C]">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -75,72 +76,159 @@
         </a>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-teal-100/80">
-        <span>✓ No credit card required</span>
-        <span>✓ 2-minute shop setup</span>
-        <span>✓ Cash, JazzCash, Easypaisa &amp; Udhaar</span>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-teal-100/90">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#C9F74C]/20 text-[#C9F74C]">
+            <svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          No credit card required
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#C9F74C]/20 text-[#C9F74C]">
+            <svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          2-minute shop setup
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#C9F74C]/20 text-[#C9F74C]">
+            <svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Cash, JazzCash, Easypaisa &amp; Udhaar
+        </span>
       </div>
 
-      <!-- Interactive Overlapping Light-Mode POS Preview -->
+      <!-- Auto-Playing Live Product Walkthrough (Replaces static preview) -->
       <div class="relative mx-auto mt-12 max-w-4xl">
-        <!-- Floating KPI Pill Top-Right -->
-        <div class="hidden -top-4 end-6 z-20 rounded-xl border border-[#E8ECE8] bg-white px-3.5 py-2 text-start shadow-lg transition duration-300 hover:-translate-y-1 sm:absolute sm:block">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Khata Paid Today</div>
-          <div class="text-sm font-extrabold tabular-nums text-[#0B4F4D]">+ Rs. 8,500</div>
-        </div>
-
-        <div class="rounded-2xl border border-white/25 bg-white p-4 text-start text-[#111827] shadow-2xl sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECE8] pb-3.5">
+        <div class="overflow-hidden rounded-2xl border border-white/20 bg-white text-start text-[#111827] shadow-2xl">
+          <!-- Window Topbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECE8] bg-[#F8FAF8] px-4 py-3 sm:px-6">
             <div class="flex items-center gap-2">
               <span class="h-3 w-3 rounded-full bg-rose-400"></span>
               <span class="h-3 w-3 rounded-full bg-amber-400"></span>
               <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-              <span class="ms-2 text-xs font-bold text-[#6B7280]">Kaarobar POS · Interactive Preview</span>
+              <span class="ms-2 text-xs font-bold text-[#111827]">Kaarobar POS · Live Walkthrough</span>
             </div>
+
             <div class="flex items-center gap-2">
-              <span class="rounded-full bg-[#EDF2EC] px-3 py-1 text-[11px] font-semibold text-[#0B4F4D]">80mm Thermal Ready</span>
-              <span class="rounded-full bg-[#C9F74C] px-3 py-1 text-[11px] font-bold text-[#111311]">+ New Sale Slip</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2EC] px-3 py-1 text-[11px] font-bold text-[#0B4F4D]">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0B4F4D]"></span>
+                Auto Demo
+              </span>
+              <button
+                type="button"
+                (click)="toggleDemoPause()"
+                class="rounded-full border border-[#D8E0D8] bg-white px-3 py-1 text-[11px] font-semibold text-[#374151] transition hover:border-[#0B4F4D]"
+              >
+                {{ demoPaused() ? 'Play ▶' : 'Pause ❚❚' }}
+              </button>
             </div>
           </div>
 
-          <div class="mt-4 grid gap-4 md:grid-cols-3">
-            <div class="rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#0B4F4D]/30">
-              <div class="text-[11px] font-semibold text-[#6B7280]">Today's Sales</div>
-              <div class="mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">Rs. 47,250</div>
-              <div class="mt-1 text-[11px] font-bold text-emerald-700">↑ 12.4% vs yesterday</div>
+          <!-- Animated Walkthrough Stage with Guided Cursor -->
+          <div class="relative p-5 sm:p-6">
+            <!-- Guided Animated Cursor + Action Callout -->
+            <div
+              aria-hidden="true"
+              [class]="'pointer-events-none absolute z-30 hidden transition-all duration-700 ease-in-out md:block ' + demoSteps[demoStep()].cursorClass"
+            >
+              <div class="relative flex items-start">
+                <span class="absolute -start-1.5 -top-1.5 h-6 w-6 animate-ping rounded-full bg-[#C9F74C]/50"></span>
+                <svg class="relative h-6 w-6 drop-shadow-md" viewBox="0 0 24 24" fill="#111827" stroke="#FFFFFF" stroke-width="1.8">
+                  <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z" stroke-linejoin="round" />
+                </svg>
+                <span class="ms-1.5 mt-3 whitespace-nowrap rounded-full bg-[#111827] px-2.5 py-1 text-[10px] font-bold text-[#C9F74C] shadow-lg ring-1 ring-white/20">
+                  {{ demoSteps[demoStep()].badge }}
+                </span>
+              </div>
             </div>
 
-            <div class="rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#0B4F4D]/30">
-              <div class="text-[11px] font-semibold text-[#6B7280]">Udhaar Receivable</div>
-              <div class="mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">Rs. 18,400</div>
-              <div class="mt-1 text-[11px] font-medium text-[#6B7280]">6 active khata customers</div>
+            <div class="grid gap-4 md:grid-cols-12">
+              <!-- Left: Live POS Register View -->
+              <div class="space-y-3 md:col-span-7">
+                <div class="flex items-center justify-between rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] px-4 py-3">
+                  <div>
+                    <div class="text-[11px] font-semibold text-[#6B7280]">Today's Sales</div>
+                    <div class="text-2xl font-extrabold tabular-nums text-[#111827] transition-all duration-300">
+                      {{ demoStep() === 0 ? 'Rs. 47,250' : 'Rs. 48,100' }}
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                      {{ demoStep() === 0 ? 'Ready' : '+ Rs. 850 Added' }}
+                    </span>
+                    <div class="mt-1 text-[11px] text-[#6B7280]">Khata Paid: +Rs. 8,500</div>
+                  </div>
+                </div>
+
+                <!-- Product Row: Piece vs Tray -->
+                <div class="rounded-xl border-2 border-[#0B4F4D]/25 bg-[#F0FDFA] p-4 transition-all duration-300">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-xs font-extrabold text-[#0B4F4D]">Farm Eggs · Base Stock</span>
+                      <div class="text-[11px] text-[#4B5563]">Retail: Rs. 30/pc · Wholesale: Rs. 850/tray</div>
+                    </div>
+                    <span class="rounded-full bg-white px-3 py-1 text-xs font-extrabold tabular-nums text-[#0B4F4D] shadow-2xs">
+                      {{ demoStep() === 0 ? '5 Trays (150)' : '4 Trays (120)' }}
+                    </span>
+                  </div>
+
+                  <div class="mt-3 grid grid-cols-2 gap-2 text-center text-xs">
+                    <div class="rounded-lg border border-[#D8E0D8] bg-white py-2 font-semibold text-[#6B7280]">
+                      Piece: Rs. 30
+                    </div>
+                    <div
+                      [class]="demoStep() === 0 ? 'rounded-lg bg-[#C9F74C] py-2 font-extrabold text-[#111311] ring-2 ring-[#0B4F4D]/40 transition-all' : 'rounded-lg bg-[#0B4F4D] py-2 font-bold text-white transition-all'"
+                    >
+                      {{ demoStep() === 0 ? '1x Tray (30): Rs. 850 ↗' : '✓ 1x Tray Added' }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Live Thermal Slip & Action Status -->
+              <div class="flex flex-col justify-between rounded-xl border border-[#E8ECE8] bg-[#073F3B] p-4 text-white md:col-span-5">
+                <div class="flex items-center justify-between text-[11px] text-teal-100/80">
+                  <span>80mm Thermal Slip</span>
+                  <span class="rounded-full bg-white/10 px-2 py-0.5 font-semibold text-[#C9F74C]">
+                    {{ demoStep() === 2 ? 'Saved & Printed ✓' : 'Live Preview' }}
+                  </span>
+                </div>
+
+                <div class="my-3 rounded-lg bg-white p-3 font-mono text-[11px] text-[#111827] shadow-inner">
+                  <div class="border-b border-dashed border-[#CBD5E1] pb-1 text-center font-bold">
+                    KAAROBAR POS SLIP #1042
+                  </div>
+                  <div class="mt-2 flex justify-between">
+                    <span>1x Tray Eggs (30)</span>
+                    <span class="font-bold">850</span>
+                  </div>
+                  <div class="mt-1 flex justify-between text-[10px] text-[#6B7280]">
+                    <span>Payment: JazzCash</span>
+                    <span>Snapshot Locked</span>
+                  </div>
+                  <div class="mt-2 flex justify-between border-t border-dashed border-[#CBD5E1] pt-1 font-extrabold">
+                    <span>TOTAL</span>
+                    <span>Rs. 850</span>
+                  </div>
+                </div>
+
+                <div class="text-[11px] font-medium text-teal-100/90">
+                  {{ demoSteps[demoStep()].caption }}
+                </div>
+              </div>
             </div>
 
-            <!-- Interactive Piece vs Tray Preview -->
-            <div class="rounded-xl border-2 border-[#0B4F4D]/25 bg-[#F0FDFA] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#0B4F4D]">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-[#0B4F4D]">Farm Eggs · Stock</span>
-                <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#0B4F4D] shadow-xs">5 Trays (150)</span>
-              </div>
-              <div class="mt-3 grid grid-cols-2 gap-1.5 text-center text-[11px]">
+            <!-- Step Timeline Bar -->
+            <div class="mt-4 grid grid-cols-3 gap-2 border-t border-[#E8ECE8] pt-3">
+              @for (s of demoSteps; track s.label; let idx = $index) {
                 <button
                   type="button"
-                  (click)="setPreviewUnit('piece')"
-                  [class]="previewUnit() === 'piece' ? 'rounded-lg bg-[#0B4F4D] py-1.5 font-bold text-white shadow-xs transition' : 'rounded-lg border border-[#D8E0D8] bg-white py-1.5 font-semibold text-[#374151] transition hover:border-[#0B4F4D]'"
+                  (click)="setDemoStep($any(idx))"
+                  [class]="demoStep() === idx ? 'rounded-xl bg-[#EDF2EC] px-3 py-2 text-start text-[11px] font-bold text-[#0B4F4D] transition' : 'rounded-xl px-3 py-2 text-start text-[11px] font-medium text-[#6B7280] transition hover:bg-[#F5F7F4]'"
                 >
-                  Piece: Rs. 30
+                  {{ s.label }}
                 </button>
-                <button
-                  type="button"
-                  (click)="setPreviewUnit('pack')"
-                  [class]="previewUnit() === 'pack' ? 'rounded-lg bg-[#C9F74C] py-1.5 font-bold text-[#111311] shadow-xs transition' : 'rounded-lg border border-[#D8E0D8] bg-white py-1.5 font-semibold text-[#374151] transition hover:border-[#0B4F4D]'"
-                >
-                  Tray (30): Rs. 850
-                </button>
-              </div>
-              <div class="mt-2 text-[10px] font-medium text-[#0B4F4D]">
-                {{ previewUnit() === 'pack' ? 'Deducts 30 eggs · Saves Rs. 50' : 'Deducts 1 egg · Retail rate' }}
-              </div>
+              }
             </div>
           </div>
         </div>
@@ -148,159 +236,252 @@
     </section>
   </div>
 
-  <!-- Built For / Powering Businesses Across Industries -->
-  <section class="border-b border-[#E8ECE8] bg-white py-14">
-    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
-      <!-- Eyebrow with side lines -->
+  <!-- Built For Section (Infinite Marquee) -->
+  <section class="border-b border-[#E8ECE8] bg-white py-12">
+    <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
       <div class="flex items-center justify-center gap-4">
-        <span class="h-px w-16 bg-[#D8E0D8]"></span>
+        <span class="h-px w-14 bg-[#D8E0D8]"></span>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-[#D8E0D8] bg-[#F5F7F4] px-3.5 py-1 text-xs font-bold text-[#0B4F4D]">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          Built For
+          Built For Pakistani Shops
         </span>
-        <span class="h-px w-16 bg-[#D8E0D8]"></span>
+        <span class="h-px w-14 bg-[#D8E0D8]"></span>
       </div>
-
-      <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-        Powering <span class="text-[#0B4F4D]">Businesses</span> Across Industries
+      <h2 class="mt-3 text-xl font-extrabold tracking-tight text-[#111827] sm:text-2xl">
+        Powering Retail &amp; Level-1 Wholesale Across Industries
       </h2>
-      <p class="mx-auto mt-2.5 max-w-xl text-sm text-[#6B7280]">
-        Whether you run a karyana store, stationery shop, or wholesale business – Kaarobar is designed for you.
-      </p>
+    </div>
 
-      <!-- Industry Pill Bar -->
-      <div class="mt-8 grid grid-cols-2 gap-2 rounded-3xl border border-[#E8ECE8] bg-[#F5F7F4] p-2 sm:grid-cols-3 lg:grid-cols-5">
-        @for (ind of industries; track ind.name; let i = $index) {
-          <button
-            type="button"
-            (click)="setIndustry(i)"
-            [class]="
-              activeIndustry() === i
-                ? 'relative flex flex-col items-center justify-center rounded-2xl border border-[#E8ECE8] bg-white px-3 py-4 shadow-sm transition'
-                : 'relative flex flex-col items-center justify-center rounded-2xl px-3 py-4 transition hover:bg-white/60'
-            "
-          >
-            <div [class]="'flex h-10 w-10 items-center justify-center rounded-full ' + ind.bg">
-              @switch (i) {
-                @case (0) {
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                }
-                @case (1) {
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                }
-                @case (2) {
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                }
-                @case (3) {
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M9 3h6v3l2 3v12H7V9l2-3V3z" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                }
-                @default {
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 15h16l-1 5H5l-1-5zM8 15c0-3 1.5-6 3-6s3 3 3 6M14 15c0-2.5 1-5 2.5-5s2.5 2.5 2.5 5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                }
-              }
-            </div>
-            <span class="mt-2.5 text-xs font-bold text-[#111827]">{{ ind.name }}</span>
-            @if (activeIndustry() === i) {
-              <span class="mt-2 h-1 w-10 rounded-full bg-[#0B4F4D]"></span>
+    <div class="marquee-wrapper marquee-mask mx-auto mt-7 max-w-6xl overflow-hidden">
+      <div class="marquee-track gap-4 py-1">
+        @for (pass of [0, 1]; track pass) {
+          <div class="flex shrink-0 items-center gap-4">
+            @for (ind of marqueeIndustries; track ind.name) {
+              <div class="flex items-center gap-3 rounded-2xl border border-[#E8ECE8] bg-[#F5F7F4] px-4 py-3 shadow-2xs">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B4F4D] text-xs font-extrabold text-[#C9F74C]">
+                  {{ ind.name.charAt(0) }}
+                </div>
+                <div class="text-start">
+                  <div class="whitespace-nowrap text-xs font-bold text-[#111827]">{{ ind.name }}</div>
+                  <div class="flex items-center gap-2 text-[11px] text-[#6B7280]">
+                    <span class="font-urdu">{{ ind.urdu }}</span>
+                    <span>·</span>
+                    <span class="font-semibold text-[#0B4F4D]">{{ ind.badge }}</span>
+                  </div>
+                </div>
+              </div>
             }
-          </button>
+          </div>
         }
       </div>
     </div>
   </section>
 
-  <!-- Advantage Cards + Features -->
+  <!-- Features Section (Clean, Lightweight Visual Cards) -->
   <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
     <div class="text-center">
-      <span class="rounded-full bg-[#EDF2EC] px-3.5 py-1 text-xs font-bold text-[#0B4F4D]">CORE ADVANTAGES</span>
-      <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-        Everything Your Dukaan Needs — Zero Complexity
+      <span class="rounded-full bg-[#EDF2EC] px-3.5 py-1 text-xs font-bold text-[#0B4F4D]">CORE FEATURES</span>
+      <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+        Everything Your Dukaan Needs
       </h2>
-      <p class="mx-auto mt-2 max-w-xl text-sm text-[#6B7280]">
-        Built directly from interviews with Pakistani retail &amp; wholesale shopkeepers.
+      <p class="mx-auto mt-2 max-w-lg text-sm text-[#6B7280]">
+        Built for Pakistani retail &amp; wholesale workflows — fast, clear, and zero clutter.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <div class="rounded-2xl border border-[#E8ECE8] bg-[#F5F7F4] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
-        <span class="inline-block rounded-full bg-[#C9F74C] px-3 py-1 text-xs font-bold text-[#111311]">Retail + Level-1 Wholesale</span>
-        <h3 class="mt-3 text-xl font-bold text-[#111827]">Sell by Piece or Peti from One Stock</h3>
-        <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">
-          Store stock in base units (150 eggs, 24 bottles). On the POS row, switch between <strong>Piece (Rs. 30)</strong>
-          and <strong>Tray of 30 (Rs. 850)</strong> in one tap—inventory deducts automatically.
-        </p>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Feature 1: Piece + Peti (2 cols) -->
+      <div class="group flex flex-col justify-between rounded-2xl border border-[#E8ECE8] bg-[#F5F7F4] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg lg:col-span-2">
+        <div>
+          <span class="inline-block rounded-full bg-[#C9F74C] px-3 py-0.5 text-[11px] font-bold text-[#111311]">
+            Retail + Wholesale
+          </span>
+          <h3 class="mt-2.5 text-lg font-extrabold text-[#111827]">Sell by Piece or Peti from One Stock</h3>
+          <p class="mt-1 text-xs text-[#6B7280]">
+            One base-unit stock pool handles both single retail pieces and wholesale trays/petis automatically.
+          </p>
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-[#E8ECE8] bg-white p-3">
+            <div class="text-[10px] font-bold uppercase text-[#6B7280]">Base Stock</div>
+            <div class="mt-0.5 text-sm font-extrabold text-[#111827]">150 Eggs</div>
+            <div class="text-[11px] text-[#0B4F4D]">5 Trays</div>
+          </div>
+          <div class="rounded-xl border border-[#E8ECE8] bg-white p-3">
+            <div class="text-[10px] font-bold uppercase text-[#6B7280]">Retail</div>
+            <div class="mt-0.5 text-sm font-extrabold text-[#111827]">1 Pc · Rs. 30</div>
+            <div class="text-[11px] text-[#6B7280]">-1 unit</div>
+          </div>
+          <div class="rounded-xl border border-[#0B4F4D]/20 bg-[#073F3B] p-3 text-white">
+            <div class="text-[10px] font-bold uppercase text-[#C9F74C]">Wholesale</div>
+            <div class="mt-0.5 text-sm font-extrabold">1 Tray · Rs. 850</div>
+            <div class="text-[11px] text-teal-100/80">-30 units</div>
+          </div>
+        </div>
       </div>
 
-      <div class="rounded-2xl border border-[#E8ECE8] bg-[#F0FDFA] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
-        <span class="inline-block rounded-full bg-[#0B4F4D] px-3 py-1 text-xs font-bold text-white">Daily Rate Protection</span>
-        <h3 class="mt-3 text-xl font-bold text-[#111827]">Daily Price Updates Without Breaking History</h3>
-        <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">
-          When egg or oil rates change today, remaining stock sells at the new rate immediately while yesterday's
-          saved slips and profit reports stay locked at their original price snapshot.
-        </p>
-      </div>
-    </div>
+      <!-- Feature 2: Daily Rate Protection -->
+      <div class="group flex flex-col justify-between rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
+        <div>
+          <span class="inline-block rounded-full bg-[#0B4F4D] px-3 py-0.5 text-[11px] font-bold text-white">
+            Price Snapshots
+          </span>
+          <h3 class="mt-2.5 text-lg font-extrabold text-[#111827]">Safe Daily Rate Updates</h3>
+          <p class="mt-1 text-xs text-[#6B7280]">
+            Update today's rate without altering yesterday's saved slips.
+          </p>
+        </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">Saved Slips &amp; 80mm Thermal Print</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Every slip is saved and searchable. Print 58mm/80mm thermal receipts or A4/PDF.</p>
+        <div class="mt-4 space-y-2 text-xs">
+          <div class="flex items-center justify-between rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] px-3.5 py-2">
+            <span class="text-[#6B7280]">Yesterday Slip</span>
+            <span class="font-bold text-[#111827]">Locked · Rs. 30</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-[#0B4F4D]/25 bg-[#F0FDFA] px-3.5 py-2">
+            <span class="font-semibold text-[#0B4F4D]">Today's Stock</span>
+            <span class="rounded-full bg-[#C9F74C] px-2.5 py-0.5 font-bold text-[#111311]">Rs. 32</span>
+          </div>
+        </div>
       </div>
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">Fast Walk-In Cash + Udhaar Ledger</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Walk-in cash sales take 1 click. Customer profiles are only required when udhaar remains.</p>
+
+      <!-- Feature 3: Saved Slips & 80mm Thermal Print -->
+      <div class="group flex flex-col justify-between rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
+        <div>
+          <span class="inline-block rounded-full bg-[#EDF2EC] px-3 py-0.5 text-[11px] font-bold text-[#0B4F4D]">
+            80mm &amp; 58mm Thermal
+          </span>
+          <h3 class="mt-2.5 text-lg font-extrabold text-[#111827]">Saved Slips &amp; Print</h3>
+          <p class="mt-1 text-xs text-[#6B7280]">
+            Searchable slip archive with 80mm thermal &amp; WhatsApp PDF export.
+          </p>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAF8] p-3 font-mono text-[11px] text-[#111827]">
+          <div class="flex justify-between font-bold">
+            <span>SLIP #1042</span>
+            <span class="text-[#0B4F4D]">SAVED</span>
+          </div>
+          <div class="mt-1 flex justify-between text-[#6B7280]">
+            <span>2x Tapal Danedar</span>
+            <span>Rs. 560</span>
+          </div>
+        </div>
       </div>
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">Supplier Parchi &amp; Udhaar Check</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Log manual supplier bills and verify old payable balances right on the supplier profile.</p>
+
+      <!-- Feature 4: Customer & Supplier Udhaar + Parchi -->
+      <div class="group flex flex-col justify-between rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
+        <div>
+          <span class="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+            Udhaar &amp; Parchis
+          </span>
+          <h3 class="mt-2.5 text-lg font-extrabold text-[#111827]">Customer &amp; Supplier Khata</h3>
+          <p class="mt-1 text-xs text-[#6B7280]">
+            1-click walk-in cash plus verified supplier <em>parchi</em> balances.
+          </p>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] p-3">
+            <div class="text-[10px] font-semibold text-[#6B7280]">Receivable</div>
+            <div class="mt-0.5 font-extrabold text-[#0B4F4D]">Rs. 18,400</div>
+          </div>
+          <div class="rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] p-3">
+            <div class="text-[10px] font-semibold text-[#6B7280]">Payable</div>
+            <div class="mt-0.5 font-extrabold text-rose-700">Rs. 12,000</div>
+          </div>
+        </div>
       </div>
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">Cash, JazzCash, Easypaisa &amp; Bank</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Track every rupee across all Pakistani payment modes for accurate daily closing.</p>
-      </div>
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">Owner-Blind Privacy &amp; RLS</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Strict Supabase Row Level Security + client-side encryption for sensitive customer notes.</p>
-      </div>
-      <div class="rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-md">
-        <h4 class="text-sm font-bold text-[#111827]">English + Premium Urdu / RTL</h4>
-        <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">Toggle Urdu RTL anytime without ever overwriting your English or Roman-Urdu product names.</p>
+
+      <!-- Feature 5: English + Urdu RTL + Payment Modes -->
+      <div class="group flex flex-col justify-between rounded-2xl border border-[#E8ECE8] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#0B4F4D]/40 hover:shadow-lg">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-block rounded-full bg-[#C9F74C] px-3 py-0.5 text-[11px] font-bold text-[#111311]">
+              EN ↔ اردو RTL
+            </span>
+            <button
+              type="button"
+              (click)="toggleFeatureUrdu()"
+              class="text-[11px] font-bold text-[#0B4F4D] hover:underline"
+            >
+              {{ featureUrduPreview() ? 'Show EN' : 'Try اردو' }}
+            </button>
+          </div>
+          <h3 class="mt-2.5 text-lg font-extrabold text-[#111827]">Bilingual &amp; Multi-Pay</h3>
+          <p class="mt-1 text-xs text-[#6B7280]">
+            Urdu RTL without data loss, plus Cash, JazzCash &amp; Easypaisa.
+          </p>
+        </div>
+
+        <div class="mt-4 space-y-2">
+          <div
+            [attr.dir]="featureUrduPreview() ? 'rtl' : 'ltr'"
+            class="rounded-xl border border-[#E8ECE8] bg-[#F5F7F4] px-3 py-2 text-start text-xs font-bold text-[#0B4F4D]"
+          >
+            {{ featureUrduPreview() ? 'فارم انڈے · 5 ٹرے (150)' : 'Farm Eggs · 5 Trays (150)' }}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            @for (ch of paymentChannels; track ch.name) {
+              <button
+                type="button"
+                (click)="setFeaturePayment(ch.name)"
+                [class]="featurePaymentChannel() === ch.name ? 'rounded-full bg-[#0B4F4D] px-2.5 py-1 text-[10px] font-bold text-[#C9F74C] transition' : 'rounded-full border border-[#E8ECE8] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#6B7280] transition hover:border-[#0B4F4D]'"
+              >
+                {{ ch.name }}
+              </button>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Deep Teal Stats Band -->
-  <section id="why-us" class="bg-[#0B4F4D] py-14 text-white">
-    <div class="mx-auto grid max-w-5xl gap-8 px-4 text-center sm:grid-cols-3 sm:px-6">
-      <div>
-        <div class="text-3xl font-extrabold text-[#C9F74C]">7 Days</div>
-        <div class="mt-1 text-sm text-teal-100">Free Trial · No Credit Card</div>
+  <!-- Why Us Section (Asymmetric Layout in Kaarobar Colors) -->
+  <section id="why-us" class="border-y border-[#E8ECE8] bg-[#EDF2EC] py-16">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <span class="rounded-full bg-[#0B4F4D] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#C9F74C]">
+          Why Choose Kaarobar
+        </span>
+        <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+          Built for how Pakistani dukaan-daars actually work.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#4B5563]">
+          Most billing software is either bloated ERP or built for Western supermarkets. Kaarobar is designed
+          around real local workflows — fast walk-in slips, Piece &amp; Peti math, and clean Udhaar ledgers.
+        </p>
+
+        <div class="mt-6 grid grid-cols-3 gap-3">
+          <div class="rounded-2xl border border-[#D8E0D8] bg-white p-3.5 text-center">
+            <div class="text-lg font-extrabold text-[#0B4F4D]">7 Days</div>
+            <div class="text-[10px] font-semibold text-[#6B7280]">Free Trial</div>
+          </div>
+          <div class="rounded-2xl border border-[#D8E0D8] bg-white p-3.5 text-center">
+            <div class="text-lg font-extrabold text-[#0B4F4D]">PKR 1,000</div>
+            <div class="text-[10px] font-semibold text-[#6B7280]">Per Month</div>
+          </div>
+          <div class="rounded-2xl border border-[#D8E0D8] bg-white p-3.5 text-center">
+            <div class="text-lg font-extrabold text-[#0B4F4D]">100%</div>
+            <div class="text-[10px] font-semibold text-[#6B7280]">Shop Isolated</div>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="text-3xl font-extrabold text-[#C9F74C]">PKR 1,000</div>
-        <div class="mt-1 text-sm text-teal-100">Affordable Monthly Basic Plan</div>
-      </div>
-      <div>
-        <div class="text-3xl font-extrabold text-[#C9F74C]">100%</div>
-        <div class="mt-1 text-sm text-teal-100">Shop-Isolated Data Security</div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        @for (card of whyUsCards; track card.num) {
+          <div class="rounded-2xl border border-[#D8E0D8] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#0B4F4D] hover:shadow-md">
+            <div class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#C9F74C] text-xs font-extrabold text-[#111311]">
+              {{ card.num }}
+            </div>
+            <h3 class="mt-3 text-base font-bold text-[#111827]">{{ card.title }}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#6B7280]">{{ card.desc }}</p>
+          </div>
+        }
       </div>
     </div>
   </section>
 
-  <!-- Pricing Section (Clean White Cards + Consistent Teal/Lime Accents + Hover Borders) -->
+  <!-- Pricing Section -->
   <section id="pricing" class="pricing-dots bg-[#F5F7F4] py-20 text-[#111827]">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-wrap items-end justify-between gap-6">
@@ -311,7 +492,6 @@
           </h2>
         </div>
 
-        <!-- Monthly / Yearly -20% Pill Toggle -->
         <div class="inline-flex items-center rounded-full border border-[#D8E0D8] bg-white p-1 text-xs font-semibold shadow-xs">
           <button
             type="button"
@@ -352,10 +532,10 @@
 
             <div class="mt-6 text-xs font-bold text-[#111827]">What's included</div>
             <ul class="mt-3 space-y-2.5 text-xs text-[#4B5563]">
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Full 2-minute shop onboarding</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Add products &amp; daily prices</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Test POS slips &amp; 80mm print</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Test Customer &amp; Supplier Udhaar</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Full 2-minute shop onboarding</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Add products &amp; daily prices</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Test POS slips &amp; 80mm print</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Test Customer &amp; Supplier Udhaar</li>
             </ul>
           </div>
 
@@ -366,7 +546,7 @@
           </div>
         </div>
 
-        <!-- Card 2: Basic (Featured White Card with Teal/Lime Border & Hover Glow) -->
+        <!-- Card 2: Basic -->
         <div class="flex flex-col justify-between rounded-2xl border-2 border-[#0B4F4D] bg-white p-7 shadow-lg transition duration-300 hover:-translate-y-1.5 hover:border-[#84CC16] hover:shadow-2xl">
           <div>
             <div class="flex items-center justify-between">
@@ -396,11 +576,11 @@
 
             <div class="mt-6 text-xs font-bold text-[#111827]">Everything in Trial, plus</div>
             <ul class="mt-3 space-y-2.5 text-xs font-medium text-[#374151]">
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Unlimited POS sales &amp; saved slips</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> 80mm / 58mm Thermal + A4 print</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Daily price updates with snapshots</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Customer &amp; Supplier Udhaar ledgers</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Cash, JazzCash, Easypaisa &amp; Bank</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C9F74C] text-[#073F3B]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Unlimited POS sales &amp; saved slips</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C9F74C] text-[#073F3B]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 80mm / 58mm Thermal + A4 print</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C9F74C] text-[#073F3B]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Daily price updates with snapshots</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C9F74C] text-[#073F3B]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Customer &amp; Supplier Udhaar ledgers</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#C9F74C] text-[#073F3B]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Cash, JazzCash, Easypaisa &amp; Bank</li>
             </ul>
           </div>
 
@@ -436,11 +616,11 @@
 
             <div class="mt-6 text-xs font-bold text-[#111827]">Everything in Basic, plus</div>
             <ul class="mt-3 space-y-2.5 text-xs text-[#4B5563]">
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> <strong>Full Urdu + RTL</strong> interface</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Wholesale Piece + Peti/Tray pricing</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Profit comparison &amp; analytics</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Workers &amp; salary management</li>
-              <li class="flex items-center gap-2"><span class="font-bold text-[#0B4F4D]">✓</span> Multi-staff sub-accounts</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <strong>Full Urdu + RTL</strong> interface</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Wholesale Piece + Peti/Tray pricing</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Profit comparison &amp; analytics</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Workers &amp; salary management</li>
+              <li class="flex items-center gap-2"><span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0B4F4D]/10 text-[#0B4F4D]"><svg class="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Multi-staff sub-accounts</li>
             </ul>
           </div>
 
@@ -506,56 +686,72 @@
     </div>
   </section>
 
-  <!-- Clean SaaS Multi-Column Footer -->
-  <footer class="border-t border-[#E8ECE8] bg-[#0B4F4D] text-teal-100">
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-        <div class="lg:col-span-5">
+  <!-- Wordmark Footer (Balanced Columns + Faded Wordmark) -->
+  <footer class="relative overflow-hidden border-t border-[#E8ECE8] bg-[#073F3B] text-teal-100">
+    <div class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+      <div class="flex flex-col justify-between gap-10 lg:flex-row">
+        <!-- Brand Column -->
+        <div class="max-w-sm">
           <a routerLink="/" class="flex items-center gap-2.5">
-            <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-9 w-9 rounded-xl border border-white/20 object-cover" />
+            <img src="/logo-kaarobar.svg" alt="Kaarobar logo" class="h-9 w-9 rounded-xl border border-white/20 object-cover" />
             <div>
               <span class="text-lg font-extrabold text-white">Kaarobar</span>
               <span class="ms-1.5 font-urdu text-sm font-semibold text-[#C9F74C]">کاروبار</span>
             </div>
           </a>
-          <p class="mt-3 max-w-sm text-xs leading-relaxed text-teal-100/80">
+          <p class="mt-3 text-xs leading-relaxed text-teal-100/80">
             Practical, secure, and affordable shop management SaaS built for Pakistani karyana, stationery,
             general stores, and local wholesalers.
           </p>
+          <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-[#C9F74C]"></span>
+            All Systems Operational · Online Synced
+          </div>
         </div>
 
-        <div class="lg:col-span-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Product</div>
-          <ul class="mt-3 space-y-2 text-xs">
-            <li><a href="#features" class="transition hover:text-white">Features</a></li>
-            <li><a href="#why-us" class="transition hover:text-white">Why Kaarobar</a></li>
-            <li><a href="#pricing" class="transition hover:text-white">Pricing</a></li>
-            <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
-          </ul>
-        </div>
+        <!-- Evenly Balanced Link Columns -->
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-12">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Product</div>
+            <ul class="mt-3 space-y-2.5 text-xs text-teal-100/85">
+              <li><a href="#features" class="transition hover:text-white">Features</a></li>
+              <li><a href="#why-us" class="transition hover:text-white">Why Kaarobar</a></li>
+              <li><a href="#pricing" class="transition hover:text-white">Pricing</a></li>
+              <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+            </ul>
+          </div>
 
-        <div class="lg:col-span-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Built For</div>
-          <ul class="mt-3 space-y-2 text-xs">
-            <li>Karyana &amp; Grocery Stores</li>
-            <li>Stationery &amp; Book Shops</li>
-            <li>Level-1 Wholesale Distributors</li>
-            <li>General &amp; Utility Stores</li>
-          </ul>
-        </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Capabilities</div>
+            <ul class="mt-3 space-y-2.5 text-xs text-teal-100/85">
+              <li><a href="#features" class="transition hover:text-white">Piece &amp; Peti POS</a></li>
+              <li><a href="#features" class="transition hover:text-white">80mm Thermal Slips</a></li>
+              <li><a href="#features" class="transition hover:text-white">Udhaar &amp; Parchis</a></li>
+              <li><a href="#features" class="transition hover:text-white">Urdu RTL Mode</a></li>
+            </ul>
+          </div>
 
-        <div class="lg:col-span-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Get Started</div>
-          <ul class="mt-3 space-y-2 text-xs">
-            <li><a routerLink="/auth" [queryParams]="{ tab: 'signup' }" class="transition hover:text-white">7-Day Free Trial</a></li>
-            <li><a routerLink="/auth" [queryParams]="{ tab: 'signin' }" class="transition hover:text-white">Shop Login</a></li>
-          </ul>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#C9F74C]">Get Started</div>
+            <ul class="mt-3 space-y-2.5 text-xs text-teal-100/85">
+              <li><a routerLink="/auth" [queryParams]="{ tab: 'signup' }" class="transition hover:text-white">7-Day Free Trial</a></li>
+              <li><a routerLink="/auth" [queryParams]="{ tab: 'signin' }" class="transition hover:text-white">Shop Login</a></li>
+              <li><a href="#pricing" class="transition hover:text-white">PKR 1,000/mo Basic</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-teal-100/70">
         <span>© 2026 Kaarobar (کاروبار). All rights reserved.</span>
         <span>Multi-Tenant RLS · Privacy-First Architecture</span>
+      </div>
+    </div>
+
+    <!-- Oversized Faded Wordmark -->
+    <div aria-hidden="true" class="footer-wordmark pointer-events-none select-none overflow-hidden pt-4 text-center">
+      <div class="font-display text-[17vw] font-extrabold leading-[0.82] tracking-tighter text-white/10 sm:text-[14vw]">
+        KAAROBAR
       </div>
     </div>
   </footer>
