@@ -19,26 +19,19 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   // Interactive visual card states in Features section
   readonly featureUrduPreview = signal<boolean>(false);
-  readonly featurePaymentChannel = signal<'Cash' | 'JazzCash' | 'Easypaisa' | 'Bank'>('JazzCash');
 
   readonly demoSteps = [
     {
       label: '1. Tap Piece or Peti',
       caption: 'Selecting 1 Tray (30 Eggs) at wholesale rate Rs. 850',
-      badge: 'Click: +1 Tray (30 Eggs)',
-      cursorClass: 'top-[76%] start-[44%]',
     },
     {
       label: '2. Auto Stock & Sales',
       caption: 'Base stock deducts 30 eggs automatically · Sales +Rs. 850',
-      badge: 'Stock -30 · Sales +Rs. 850',
-      cursorClass: 'top-[24%] start-[26%]',
     },
     {
       label: '3. 80mm Slip & Archive',
       caption: 'Thermal receipt printed & saved with price snapshot',
-      badge: 'Saved & Printed #1042',
-      cursorClass: 'top-[46%] start-[78%]',
     },
   ];
 
@@ -75,12 +68,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     },
   ];
 
-  readonly paymentChannels: Array<{ name: 'Cash' | 'JazzCash' | 'Easypaisa' | 'Bank'; amount: string }> = [
-    { name: 'Cash', amount: 'Rs. 28,400' },
-    { name: 'JazzCash', amount: 'Rs. 9,850' },
-    { name: 'Easypaisa', amount: 'Rs. 6,200' },
-    { name: 'Bank', amount: 'Rs. 2,800' },
-  ];
+  readonly paymentModes = ['Cash', 'JazzCash', 'Easypaisa', 'Bank'];
 
   readonly faqs = [
     {
@@ -129,9 +117,5 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   toggleFeatureUrdu(): void {
     this.featureUrduPreview.update((v) => !v);
-  }
-
-  setFeaturePayment(channel: 'Cash' | 'JazzCash' | 'Easypaisa' | 'Bank'): void {
-    this.featurePaymentChannel.set(channel);
   }
 }
