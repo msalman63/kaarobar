@@ -6,11 +6,13 @@
   background-size: 40px 40px;
 }
 
-.pricing-dots {
-  background-image: radial-gradient(rgba(200, 250, 80, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
+.hero-glow {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 247, 76, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(20, 184, 166, 0.22), transparent 50%);
 }
 
-.lime-featured-card {
-  background: linear-gradient(155deg, #c8fa50 0%, #8ce02c 100%);
+.pricing-dots {
+  background-image: radial-gradient(rgba(11, 79, 77, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
 }

@@ -4,10 +4,8 @@
     <aside class="no-print hidden w-64 flex-col justify-between border-e border-[#E8ECE8] bg-white p-4 md:flex">
       <div>
         <!-- Brand -->
-        <a routerLink="/app/dashboard" class="flex items-center gap-2.5 px-2 py-2">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C9F74C] text-base font-extrabold text-[#111827]">
-            K
-          </div>
+        <a routerLink="/app/dashboard" class="flex items-center gap-2.5 px-2 py-2 transition hover:opacity-90">
+          <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-9 w-9 rounded-xl border border-[#E8ECE8] object-cover" />
           <div class="min-w-0">
             <div class="truncate text-base font-extrabold tracking-tight text-[#111827]">Kaarobar</div>
             <div class="truncate text-[11px] font-medium text-[#6B7280]">
@@ -64,7 +62,7 @@
           <div class="mt-2 space-y-1 text-sm font-medium">
             <div class="flex items-center justify-between rounded-full px-3.5 py-2 text-xs text-[#6B7280]">
               <span>Plan</span>
-              <span class="rounded-full bg-[#EDF2EC] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#111827]">
+              <span class="rounded-full bg-[#EDF2EC] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0B4F4D]">
                 {{ auth.currentShop()?.plan_tier || 'trial' }}
               </span>
             </div>
@@ -86,7 +84,7 @@
           <button
             type="button"
             (click)="logout()"
-            class="shrink-0 rounded-full border border-[#E8ECE8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] hover:bg-slate-100"
+            class="shrink-0 rounded-full border border-[#E8ECE8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111827] transition hover:border-[#0B4F4D]"
           >
             Sign Out
           </button>
@@ -96,26 +94,47 @@
 
     <!-- Main Column -->
     <div class="flex flex-1 flex-col bg-[#F5F7F4]/50">
-      <!-- Topbar (BrightPOS Style) -->
+      <!-- Topbar -->
       <header class="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E8ECE8] bg-white px-5 py-3.5">
         <div class="flex items-center gap-3">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C9F74C] text-xs font-extrabold text-[#111827] md:hidden">
-            K
-          </div>
-          <div class="hidden items-center gap-2 rounded-full border border-[#E8ECE8] bg-[#F5F7F4] px-3.5 py-1.5 text-xs text-[#6B7280] sm:flex">
-            <span>Quick search products or slips...</span>
-          </div>
-          <span class="rounded-full border border-[#C9F74C] bg-[#F5F7F4] px-3 py-1 text-[11px] font-semibold text-[#111827]">
+          <img src="/logo-kaarobar.jpg" alt="Kaarobar logo" class="h-8 w-8 rounded-lg object-cover md:hidden" />
+          <input
+            type="search"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            placeholder="Search products, slips, or udhaar..."
+            class="hidden w-64 rounded-full border border-[#E8ECE8] bg-[#F5F7F4] px-4 py-1.5 text-xs text-[#111827] placeholder:text-[#6B7280] transition focus:border-[#0B4F4D] focus:bg-white focus:outline-none sm:block"
+          />
+          <span class="rounded-full border border-[#C9F74C] bg-[#F5F7F4] px-3 py-1 text-[11px] font-semibold text-[#0B4F4D]">
             Online Synced
           </span>
         </div>
 
         <div class="flex items-center gap-2.5 text-xs">
-          <span class="rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-bold text-[#111827]">EN</span>
+          <!-- Spartan UI BrnSelect for Language -->
+          <brn-select [ngModel]="selectedLang()" (ngModelChange)="selectedLang.set($event)" class="inline-block">
+            <button
+              brnSelectTrigger
+              type="button"
+              class="flex items-center gap-1.5 rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-bold text-[#111827] transition hover:border-[#0B4F4D]"
+            >
+              <span brnSelectValue></span>
+              <span class="text-[10px] text-[#6B7280]">▾</span>
+            </button>
+            <div brnSelectContent class="z-50 mt-1 w-36 rounded-xl border border-[#E8ECE8] bg-white p-1 shadow-xl">
+              <div brnSelectItem value="EN" class="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold hover:bg-[#EDF2EC]">
+                English (LTR)
+              </div>
+              <div brnSelectItem value="UR" [disabled]="!auth.currentShop()?.rtl_enabled" class="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs text-[#6B7280] hover:bg-[#EDF2EC] data-[disabled]:opacity-50">
+                اردو (Pro)
+              </div>
+            </div>
+          </brn-select>
+
           <span class="hidden rounded-full border border-[#E8ECE8] bg-white px-3 py-1 font-medium text-[#6B7280] sm:inline-block">
             {{ today | date: 'dd MMMM yyyy' }}
           </span>
-          <span class="rounded-full bg-[#111827] px-3 py-1 font-semibold text-white">
+          <span class="rounded-full bg-[#0B4F4D] px-3 py-1 font-semibold text-white">
             As {{ auth.memberRole() || 'owner' }}
           </span>
           <button

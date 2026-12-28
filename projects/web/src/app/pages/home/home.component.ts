@@ -1,16 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BrnAccordionImports } from '@spartan-ng/brain/accordion';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, BrnAccordionImports],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
   readonly billingCycle = signal<'monthly' | 'yearly'>('monthly');
-  readonly openFaq = signal<number | null>(0);
+  readonly previewUnit = signal<'piece' | 'pack'>('pack');
 
   readonly faqs = [
     {
@@ -35,7 +36,7 @@ export class HomeComponent {
     this.billingCycle.set(cycle);
   }
 
-  toggleFaq(index: number): void {
-    this.openFaq.set(this.openFaq() === index ? null : index);
+  setPreviewUnit(unit: 'piece' | 'pack'): void {
+    this.previewUnit.set(unit);
   }
 }
